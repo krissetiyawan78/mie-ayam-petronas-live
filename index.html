@@ -1,370 +1,173 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mie Ayam Kering Petronas AI LIVE</title>
-
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #061e19;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-.live-container {
-  width: 100%;
-  max-width: 450px;
-  min-height: 100vh;
-  margin: auto;
-  padding: 18px;
-  background: linear-gradient(#125447, #06241f);
-  text-align: center;
-}
-
-.header h1 {
-  font-size: 26px;
-  margin: 12px 0;
-}
-
-.badge {
-  display: inline-block;
-  background: #ffcc55;
-  color: #183c32;
-  border-radius: 30px;
-  padding: 6px 14px;
-  font-weight: bold;
-  font-size: 12px;
-}
-
-.warung {
-  position: relative;
-  min-height: 390px;
-  margin-top: 15px;
-  padding: 20px 12px;
-  border-radius: 20px;
-  background:
-    linear-gradient(transparent 30%, rgba(0,0,0,.8)),
-    url("./Designer%20%282%29.png") center / cover no-repeat;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.penjual {
-  font-size: 65px;
-  animation: goyang 2s infinite alternate;
-}
-
-@keyframes goyang {
-  from { transform: rotate(-5deg); }
-  to { transform: rotate(5deg); }
-}
-
-.speech {
-  background: rgba(0,0,0,.7);
-  padding: 14px;
-  border-radius: 12px;
-  font-weight: bold;
-}
-
-.status {
-  margin: 10px 0;
-  font-size: 15px;
-  font-weight: bold;
-}
-
-.orders {
-  background: #062c25;
-  margin-top: 15px;
-  padding: 15px;
-  border-radius: 15px;
-}
-
-.orders h2 { font-size: 18px; }
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-button {
-  flex: 1;
-  min-width: 100px;
-  padding: 12px;
-  border: none;
-  border-radius: 10px;
-  background: #9ce8c9;
-  color: #062c25;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.gift-controls {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.gift-controls button {
-  min-width: 50px;
-  font-size: 22px;
-  background: #fff1c8;
-}
-
-#gift-effect {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  background: rgba(0,0,0,.75);
-  text-align: center;
-  pointer-events: none;
-}
-
-#gift-icon {
-  font-size: 110px;
-  animation: bounce .7s infinite alternate;
-}
-
-#gift-message {
-  font-size: 28px;
-  font-weight: bold;
-  padding: 20px;
-}
-
-@keyframes bounce {
-  from { transform: scale(.8) rotate(-8deg); }
-  to { transform: scale(1.2) rotate(8deg); }
-}
-
-footer {
-  margin-top: 15px;
-  font-size: 12px;
-  color: #c0e5d9;
-}
-
-@media (min-width: 600px) {
-  .live-container {
-    width: 405px;
-    min-height: 720px;
-  }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mie Ayam Kering Petronas | Demo Warung Virtual</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #07221e;
+      color: #fff8e9;
+      font: 16px/1.45 system-ui, sans-serif;
+    }
+    main {
+      width: min(100%, 56.25vh);
+      min-width: min(100%, 300px);
+      min-height: 100vh;
+      margin: auto;
+      padding: clamp(14px, 3vw, 32px);
+      display: grid;
+      align-content: center;
+      gap: 12px;
+      background: linear-gradient(#13584b, #092e28);
+      text-align: center;
+    }
+    h1 { margin: 8px 0 0; font-size: clamp(22px, 4vh, 50px); line-height: 1.1; }
+    h2 { font-size: 1rem; margin: 0 0 6px; }
+    p { margin: 6px 0; }
+    .badge {
+      display: inline-block;
+      background: #ffd783;
+      color: #243526;
+      border-radius: 30px;
+      padding: 4px 12px;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+    .warung {
+      min-height: clamp(210px, 40vh, 720px);
+      display: grid;
+      align-content: end;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 18px;
+      background:
+        linear-gradient(transparent 15%, #06231de8 90%),
+        url("./Designer%20%282%29.png") center 47% / 125% auto no-repeat,
+        #1d6152;
+    }
+    #ikon {
+      display: block;
+      font-size: clamp(40px, 7vh, 110px);
+      animation: goyang 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes goyang {
+      from { transform: translateY(0) rotate(-4deg); }
+      to { transform: translateY(-6px) rotate(4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ikon { animation: none; }
+    }
+    #dialog { font-size: clamp(15px, 2vh, 32px); font-weight: 700; }
+    .kartu { padding: 12px; border-radius: 14px; background: #062822; }
+    .kontrol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px;
+      background: #a5efcf;
+      color: #092e28;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #ffd783; outline-offset: 3px; }
+    button:disabled { opacity: .6; cursor: default; }
+    footer { color: #c4e7de; font-size: .78rem; }
+  </style>
 </head>
-
 <body>
+  <main>
+    <header>
+      <span class="badge">DEMO WARUNG VIRTUAL</span>
+      <h1>Mie Ayam Kering Petronas</h1>
+    </header>
 
-<main class="live-container">
+    <section class="warung" aria-label="Proses memasak">
+      <span id="ikon" aria-hidden="true">👨‍🍳</span>
+      <p id="tahap">Warung buka</p>
+      <p id="dialog" aria-live="polite">Monggo, lur! Mie ayame wis siap!</p>
+    </section>
 
-<header class="header">
-  <span class="badge">DEMO WARUNG VIRTUAL</span>
-  <h1>MIE AYAM KERING PETRONAS</h1>
-</header>
+    <section class="kartu">
+      <h2>Pesanan simulasi</h2>
+      <p id="pesanan">Menunggu pesanan...</p>
+    </section>
 
-<section class="warung">
-  <div class="penjual" id="penjual">👨‍🍳</div>
-  <div class="status" id="status">Warung buka</div>
-  <div class="speech" id="speech">
-    Monggo lur! Mie ayame wis siap!
-  </div>
-</section>
+    <div class="kontrol">
+      <button type="button" id="pesan">Simulasi Pesanan</button>
+      <button type="button" id="suara" aria-pressed="false">Aktifkan Suara</button>
+    </div>
+    <footer>Ilustrasi dan pesanan simulasi. Belum terhubung ke TikTok.</footer>
+  </main>
 
-<section class="orders">
-  <h2>Pesanan Simulasi</h2>
-  <div id="order-list">Menunggu pesanan...</div>
-</section>
+  <script>
+    const el = id => document.getElementById(id);
+    const nama = ["Budi", "Sinta", "Dewi", "Dimas", "Rina"];
+    const menu = ["Mie Ayam Biasa", "Mie Ayam Pedas", "Mie Ayam Jumbo"];
+    const acak = daftar => daftar[Math.floor(Math.random() * daftar.length)];
+    const mesinSuara = window.speechSynthesis;
+    let suaraAktif = false;
+    let nomor = 0;
+    let timer;
 
-<div class="controls">
-  <button id="order-button">Simulasi Pesanan</button>
-  <button id="voice-button">Aktifkan Suara</button>
-</div>
+    function bicara(teks) {
+      if (!suaraAktif || !mesinSuara || mesinSuara.speaking || mesinSuara.pending) return;
+      const ucapan = new SpeechSynthesisUtterance(teks);
+      ucapan.lang = "id-ID";
+      ucapan.rate = 0.88;
+      ucapan.pitch = 0.85;
+      const suaraIndonesia = mesinSuara.getVoices().find(s => /^id(?:[-_]|$)/i.test(s.lang));
+      if (suaraIndonesia) ucapan.voice = suaraIndonesia;
+      mesinSuara.speak(ucapan);
+    }
 
-<div class="gift-controls" id="gift-controls">
-  <button onclick="showGift('rose')">🌹</button>
-  <button onclick="showGift('heart')">❤️</button>
-  <button onclick="showGift('donut')">🍩</button>
-  <button onclick="showGift('box')">🎁</button>
-  <button onclick="showGift('lion')">🦁</button>
-</div>
+    function tampil(ikon, tahap, dialog) {
+      el("ikon").textContent = ikon;
+      el("tahap").textContent = tahap;
+      el("dialog").textContent = dialog;
+      bicara(dialog);
+    }
 
-<footer>
-  Simulasi warung otomatis. Belum terhubung TikTok.
-</footer>
+    function mulaiPesanan() {
+      clearTimeout(timer);
+      const pelanggan = acak(nama);
+      const pilihan = acak(menu);
+      el("pesanan").textContent = `#${++nomor} · ${pelanggan} · ${pilihan}`;
 
-</main>
+      const langkah = [
+        ["👨‍🍳", "Pesanan masuk", `Siap, ${pelanggan}! Pesanane tak gawekne saiki, yo.`],
+        ["🍜", "Merebus mie", "Sek, lur. Mie-ne lagi tak godhog."],
+        ["🥢", "Menambah ayam dan bumbu", "Saiki tak tambahi ayam karo bumbune."],
+        ["🍲", "Siap disajikan", `Monggo, ${pelanggan}! Mie ayame wis siap. Matur nuwun!`]
+      ];
 
-<div id="gift-effect">
-  <div id="gift-icon"></div>
-  <div id="gift-message"></div>
-</div>
+      let i = 0;
+      function lanjut() {
+        tampil(...langkah[i++]);
+        timer = setTimeout(i < langkah.length ? lanjut : mulaiPesanan, 6000);
+      }
+      lanjut();
+    }
 
-<script>
-const speechBox = document.getElementById("speech");
-const orderList = document.getElementById("order-list");
-const seller = document.getElementById("penjual");
-const statusBox = document.getElementById("status");
-const voiceButton = document.getElementById("voice-button");
+    el("pesan").addEventListener("click", mulaiPesanan);
+    if (!mesinSuara || !window.SpeechSynthesisUtterance) {
+      el("suara").disabled = true;
+      el("suara").textContent = "Suara tidak tersedia";
+    } else {
+      el("suara").addEventListener("click", () => {
+        suaraAktif = !suaraAktif;
+        el("suara").setAttribute("aria-pressed", String(suaraAktif));
+        el("suara").textContent = suaraAktif ? "Matikan Suara" : "Aktifkan Suara";
+        if (suaraAktif) bicara("Monggo, lur! Sugeng rawuh nang warung mie ayam!");
+        else mesinSuara.cancel();
+      });
+    }
 
-let voiceEnabled = false;
-let orderCount = 0;
-let giftTimeout = null;
-let giftActive = false;
-
-const customers = ["Budi", "Sinta", "Dewi", "Rina", "Dimas"];
-const menus = ["Mie Ayam Biasa", "Mie Ayam Pedas", "Mie Ayam Jumbo"];
-
-const steps = [
-  ["👨‍🍳", "Menerima pesanan", "Monggo lur, pesanane tak siapke!"],
-  ["🍜", "Merebus mie", "Sek yo lur, mie-ne lagi tak godhog!"],
-  ["🥢", "Menambah ayam", "Saiki tak tambahi ayam karo bumbune!"],
-  ["🍲", "Menyajikan", "Nah, mie ayam keringe wis mateng! Monggo!"]
-];
-
-let stepIndex = 0;
-
-function randomItem(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function speak(text, force = false) {
-  if (!force && !voiceEnabled) return;
-  if (!("speechSynthesis" in window)) return;
-
-  speechSynthesis.cancel();
-
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "id-ID";
-  u.rate = 0.88;
-  u.pitch = 0.85;
-
-  const indoVoice = speechSynthesis.getVoices()
-    .find(v => v.lang.toLowerCase().startsWith("id"));
-
-  if (indoVoice) u.voice = indoVoice;
-
-  speechSynthesis.speak(u);
-}
-
-function updateSpeech(text) {
-  if (giftActive) return;
-  speechBox.textContent = text;
-  speak(text);
-}
-
-function newOrder() {
-  orderCount++;
-
-  const customer = randomItem(customers);
-  const menu = randomItem(menus);
-
-  orderList.textContent =
-    `#${orderCount} ${customer} pesan ${menu}`;
-
-  updateSpeech(
-    `Walah siap lur! Pesanane ${customer}, ${menu}. Tak gawekne saiki yo!`
-  );
-}
-
-function cookingAnimation() {
-  if (giftActive) return;
-
-  const step = steps[stepIndex];
-
-  seller.textContent = step[0];
-  statusBox.textContent = step[1];
-  updateSpeech(step[2]);
-
-  stepIndex = (stepIndex + 1) % steps.length;
-}
-
-const giftData = {
-  rose: {
-    icon: "🌹🌹🌹",
-    text: "MATURNUWUN LUR!",
-    voice: "Maturnuwun lur! Kembang maware akeh tenan!"
-  },
-  heart: {
-    icon: "❤️❤️❤️",
-    text: "TRESNANE AKEH TENAN!",
-    voice: "Walah! Tresnane akeh tenan iki!"
-  },
-  donut: {
-    icon: "🍜🍜🍜",
-    text: "MIE AYAM JUMBO!",
-    voice: "Waduh! Mie ne dadi jumbo lur!"
-  },
-  box: {
-    icon: "🏆🍜🏆",
-    text: "MIE AYAM SULTAN!",
-    voice: "Lha iki! Mie ayam sultan! Matur nuwun!"
-  },
-  lion: {
-    icon: "🦁",
-    text: "SINGA MLEBU WARUNG!",
-    voice: "WALAH! Singa mlebu warung! Mlayuuu!"
-  }
-};
-
-function showGift(type) {
-  const gift = giftData[type];
-  if (!gift) return;
-
-  giftActive = true;
-
-  document.getElementById("gift-icon").textContent = gift.icon;
-  document.getElementById("gift-message").textContent = gift.text;
-
-  document.getElementById("gift-effect").style.display = "flex";
-
-  speak(gift.voice, true);
-
-  clearTimeout(giftTimeout);
-
-  giftTimeout = setTimeout(() => {
-    document.getElementById("gift-effect").style.display = "none";
-    giftActive = false;
-  }, 5000);
-}
-
-document.getElementById("order-button")
-  .addEventListener("click", newOrder);
-
-voiceButton.addEventListener("click", () => {
-  voiceEnabled = !voiceEnabled;
-
-  voiceButton.textContent = voiceEnabled
-    ? "Matikan Suara"
-    : "Aktifkan Suara";
-
-  if (voiceEnabled) {
-    speak("Monggo lur! Sugeng rawuh nang warung mie ayam!");
-  } else if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-});
-
-setInterval(newOrder, 8000);
-setInterval(cookingAnimation, 6000);
-
-newOrder();
-cookingAnimation();
-
-// MODE OBS: sembunyikan tombol simulasi gift
-const params = new URLSearchParams(window.location.search);
-if (params.get("obs") === "1") {
-  document.getElementById("gift-controls").style.display = "none";
-  document.getElementById("order-button").style.display = "none";
-}
-</script>
+    timer = setTimeout(mulaiPesanan, 3000);
+  </script>
 </body>
 </html>
