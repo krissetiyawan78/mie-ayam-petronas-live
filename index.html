@@ -1,173 +1,307 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mie Ayam Kering Petronas | Demo Warung Virtual</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #07221e;
-      color: #fff8e9;
-      font: 16px/1.45 system-ui, sans-serif;
-    }
-    main {
-      width: min(100%, 56.25vh);
-      min-width: min(100%, 300px);
-      min-height: 100vh;
-      margin: auto;
-      padding: clamp(14px, 3vw, 32px);
-      display: grid;
-      align-content: center;
-      gap: 12px;
-      background: linear-gradient(#13584b, #092e28);
-      text-align: center;
-    }
-    h1 { margin: 8px 0 0; font-size: clamp(22px, 4vh, 50px); line-height: 1.1; }
-    h2 { font-size: 1rem; margin: 0 0 6px; }
-    p { margin: 6px 0; }
-    .badge {
-      display: inline-block;
-      background: #ffd783;
-      color: #243526;
-      border-radius: 30px;
-      padding: 4px 12px;
-      font-size: .8rem;
-      font-weight: 800;
-    }
-    .warung {
-      min-height: clamp(210px, 40vh, 720px);
-      display: grid;
-      align-content: end;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 18px;
-      background:
-        linear-gradient(transparent 15%, #06231de8 90%),
-        url("./Designer%20%282%29.png") center 47% / 125% auto no-repeat,
-        #1d6152;
-    }
-    #ikon {
-      display: block;
-      font-size: clamp(40px, 7vh, 110px);
-      animation: goyang 1.8s ease-in-out infinite alternate;
-    }
-    @keyframes goyang {
-      from { transform: translateY(0) rotate(-4deg); }
-      to { transform: translateY(-6px) rotate(4deg); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #ikon { animation: none; }
-    }
-    #dialog { font-size: clamp(15px, 2vh, 32px); font-weight: 700; }
-    .kartu { padding: 12px; border-radius: 14px; background: #062822; }
-    .kontrol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    button {
-      min-height: 44px;
-      border: 0;
-      border-radius: 10px;
-      padding: 8px;
-      background: #a5efcf;
-      color: #092e28;
-      font: inherit;
-      font-weight: 750;
-      cursor: pointer;
-    }
-    button:focus-visible { outline: 3px solid #ffd783; outline-offset: 3px; }
-    button:disabled { opacity: .6; cursor: default; }
-    footer { color: #c4e7de; font-size: .78rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mie Ayam Kering Petronas LIVE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #061e19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.live-container {
+  width: 100%;
+  max-width: 405px;
+  min-height: 720px;
+  margin: auto;
+  padding: 15px;
+  background: linear-gradient(#125447, #06241f);
+  text-align: center;
+}
+
+.header {
+  padding: 12px 0;
+}
+
+.header h1 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.badge {
+  display: inline-block;
+  background: #ffcc55;
+  color: #183c32;
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.warung {
+  min-height: 390px;
+  margin-top: 10px;
+  padding: 20px 12px;
+  border-radius: 20px;
+  background:
+    linear-gradient(transparent 25%, rgba(0,0,0,.85)),
+    url("./Designer%20%282%29.png") center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.penjual {
+  font-size: 60px;
+  animation: goyang 2s infinite alternate;
+}
+
+@keyframes goyang {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+.status {
+  margin: 10px 0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.speech {
+  background: rgba(0,0,0,.75);
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.orders {
+  background: #062c25;
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.orders h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.controls {
+  margin-top: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #9ce8c9;
+  color: #062c25;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #c0e5d9;
+}
+</style>
 </head>
+
 <body>
-  <main>
-    <header>
-      <span class="badge">DEMO WARUNG VIRTUAL</span>
-      <h1>Mie Ayam Kering Petronas</h1>
-    </header>
 
-    <section class="warung" aria-label="Proses memasak">
-      <span id="ikon" aria-hidden="true">👨‍🍳</span>
-      <p id="tahap">Warung buka</p>
-      <p id="dialog" aria-live="polite">Monggo, lur! Mie ayame wis siap!</p>
-    </section>
+<main class="live-container">
 
-    <section class="kartu">
-      <h2>Pesanan simulasi</h2>
-      <p id="pesanan">Menunggu pesanan...</p>
-    </section>
+<header class="header">
+  <span class="badge">DEMO WARUNG VIRTUAL</span>
+  <h1>MIE AYAM KERING PETRONAS</h1>
+</header>
 
-    <div class="kontrol">
-      <button type="button" id="pesan">Simulasi Pesanan</button>
-      <button type="button" id="suara" aria-pressed="false">Aktifkan Suara</button>
-    </div>
-    <footer>Ilustrasi dan pesanan simulasi. Belum terhubung ke TikTok.</footer>
-  </main>
+<section class="warung">
+  <div class="penjual" id="penjual">👨‍🍳</div>
+  <div class="status" id="status">Warung buka</div>
+  <div class="speech" id="speech">
+    Monggo lur! Mie ayame wis siap!
+  </div>
+</section>
 
-  <script>
-    const el = id => document.getElementById(id);
-    const nama = ["Budi", "Sinta", "Dewi", "Dimas", "Rina"];
-    const menu = ["Mie Ayam Biasa", "Mie Ayam Pedas", "Mie Ayam Jumbo"];
-    const acak = daftar => daftar[Math.floor(Math.random() * daftar.length)];
-    const mesinSuara = window.speechSynthesis;
-    let suaraAktif = false;
-    let nomor = 0;
-    let timer;
+<section class="orders">
+  <h2>Pesanan Simulasi</h2>
+  <div id="order-list">Menunggu pesanan...</div>
+</section>
 
-    function bicara(teks) {
-      if (!suaraAktif || !mesinSuara || mesinSuara.speaking || mesinSuara.pending) return;
-      const ucapan = new SpeechSynthesisUtterance(teks);
-      ucapan.lang = "id-ID";
-      ucapan.rate = 0.88;
-      ucapan.pitch = 0.85;
-      const suaraIndonesia = mesinSuara.getVoices().find(s => /^id(?:[-_]|$)/i.test(s.lang));
-      if (suaraIndonesia) ucapan.voice = suaraIndonesia;
-      mesinSuara.speak(ucapan);
-    }
+<div class="controls">
+  <button id="voice-button">Aktifkan Suara Penjual</button>
+</div>
 
-    function tampil(ikon, tahap, dialog) {
-      el("ikon").textContent = ikon;
-      el("tahap").textContent = tahap;
-      el("dialog").textContent = dialog;
-      bicara(dialog);
-    }
+<footer>
+  Simulasi warung otomatis. Belum terhubung TikTok.
+</footer>
 
-    function mulaiPesanan() {
-      clearTimeout(timer);
-      const pelanggan = acak(nama);
-      const pilihan = acak(menu);
-      el("pesanan").textContent = `#${++nomor} · ${pelanggan} · ${pilihan}`;
+</main>
 
-      const langkah = [
-        ["👨‍🍳", "Pesanan masuk", `Siap, ${pelanggan}! Pesanane tak gawekne saiki, yo.`],
-        ["🍜", "Merebus mie", "Sek, lur. Mie-ne lagi tak godhog."],
-        ["🥢", "Menambah ayam dan bumbu", "Saiki tak tambahi ayam karo bumbune."],
-        ["🍲", "Siap disajikan", `Monggo, ${pelanggan}! Mie ayame wis siap. Matur nuwun!`]
-      ];
+<script>
+const speechBox = document.getElementById("speech");
+const orderList = document.getElementById("order-list");
+const seller = document.getElementById("penjual");
+const statusBox = document.getElementById("status");
+const voiceButton = document.getElementById("voice-button");
 
-      let i = 0;
-      function lanjut() {
-        tampil(...langkah[i++]);
-        timer = setTimeout(i < langkah.length ? lanjut : mulaiPesanan, 6000);
-      }
-      lanjut();
-    }
+const customers = [
+  "Budi", "Sinta", "Dewi", "Rina", "Dimas"
+];
 
-    el("pesan").addEventListener("click", mulaiPesanan);
-    if (!mesinSuara || !window.SpeechSynthesisUtterance) {
-      el("suara").disabled = true;
-      el("suara").textContent = "Suara tidak tersedia";
-    } else {
-      el("suara").addEventListener("click", () => {
-        suaraAktif = !suaraAktif;
-        el("suara").setAttribute("aria-pressed", String(suaraAktif));
-        el("suara").textContent = suaraAktif ? "Matikan Suara" : "Aktifkan Suara";
-        if (suaraAktif) bicara("Monggo, lur! Sugeng rawuh nang warung mie ayam!");
-        else mesinSuara.cancel();
-      });
-    }
+const menus = [
+  "Mie Ayam Biasa",
+  "Mie Ayam Pedas",
+  "Mie Ayam Jumbo"
+];
 
-    timer = setTimeout(mulaiPesanan, 3000);
-  </script>
+const steps = [
+  {
+    emoji: "👨‍🍳",
+    status: "Menerima pesanan",
+    text: "Monggo lur! Pesanane tak siapke saiki yo!"
+  },
+  {
+    emoji: "🍜",
+    status: "Merebus mie",
+    text: "Sek yo lur, mie-ne lagi tak godhog!"
+  },
+  {
+    emoji: "🥢",
+    status: "Menambahkan ayam",
+    text: "Saiki tak tambahi ayam karo bumbune!"
+  },
+  {
+    emoji: "🍲",
+    status: "Menyajikan mie ayam",
+    text: "Nah, mie ayam keringe wis mateng! Monggo!"
+  }
+];
+
+let voiceEnabled = false;
+let orderCount = 0;
+let stepIndex = 0;
+let activeOrder = null;
+let cycleTimer = null;
+
+function randomItem(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function speak(text) {
+  if (!voiceEnabled) return;
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "id-ID";
+  utterance.rate = 0.88;
+  utterance.pitch = 0.85;
+  utterance.volume = 1;
+
+  const voices = window.speechSynthesis.getVoices();
+  const indoVoice = voices.find(
+    voice => voice.lang.toLowerCase().startsWith("id")
+  );
+
+  if (indoVoice) {
+    utterance.voice = indoVoice;
+  }
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function updateSpeech(text) {
+  speechBox.textContent = text;
+  speak(text);
+}
+
+function createOrder() {
+  orderCount++;
+
+  activeOrder = {
+    customer: randomItem(customers),
+    menu: randomItem(menus)
+  };
+
+  orderList.textContent =
+    `#${orderCount} ${activeOrder.customer} pesan ${activeOrder.menu}`;
+
+  stepIndex = 0;
+}
+
+function runCookingStep() {
+  if (!activeOrder || stepIndex === 0) {
+    createOrder();
+  }
+
+  const step = steps[stepIndex];
+
+  seller.textContent = step.emoji;
+  statusBox.textContent = step.status;
+
+  let dialog = step.text;
+
+  if (stepIndex === 0) {
+    dialog =
+      `Walah siap lur! Pesanane ${activeOrder.customer}, ` +
+      `${activeOrder.menu}. Tak gawekne saiki yo!`;
+  }
+
+  if (stepIndex === 3) {
+    dialog =
+      `Monggo ${activeOrder.customer}! ` +
+      `${activeOrder.menu} wis mateng. Matur nuwun yo!`;
+  }
+
+  updateSpeech(dialog);
+
+  stepIndex++;
+
+  if (stepIndex >= steps.length) {
+    stepIndex = 0;
+  }
+}
+
+voiceButton.addEventListener("click", () => {
+  voiceEnabled = !voiceEnabled;
+
+  voiceButton.textContent = voiceEnabled
+    ? "Matikan Suara Penjual"
+    : "Aktifkan Suara Penjual";
+
+  if (voiceEnabled) {
+    speak(
+      "Monggo lur! Sugeng rawuh nang warung Mie Ayam Kering Petronas!"
+    );
+  } else if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+});
+
+// Jalankan satu tahap memasak setiap 8 detik.
+// Pesanan baru muncul setelah satu siklus selesai.
+runCookingStep();
+cycleTimer = setInterval(runCookingStep, 8000);
+</script>
+
 </body>
 </html>
